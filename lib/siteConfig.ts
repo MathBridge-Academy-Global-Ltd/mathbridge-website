@@ -20,6 +20,7 @@ export const siteConfig = {
   displayPhone: "+234 704 861 5201",
   whatsappNumber: "2347048615201",
   whatsappUrl: "https://wa.me/2347048615201",
+  jambWhatsappUrl: "https://chat.whatsapp.com/FFzsZUeuvffLhZpslt4X3H?s=cl&p=i&mlu=4&ilr=4",
   telegramUrl: "https://t.me/JAMBRIDGE",
   instagramUrl: "https://www.instagram.com/mathbridge.academy",
   tiktokUrl: "https://www.tiktok.com/@mathbridge",

@@ -2,10 +2,13 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowRight, Send, Sparkles } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import WavyText from "@/components/WavyText";
-import { TelegramIcon } from "@/components/icons";
+import { WhatsAppIcon } from "@/components/icons";
 import { NetBackground } from "@/components/backgrounds";
+import { siteConfig } from "@/lib/siteConfig";
+
+const JAMB_WHATSAPP_LINK = siteConfig.jambWhatsappUrl;
 
 export default function JambBanner() {
   return (
@@ -73,13 +76,13 @@ export default function JambBanner() {
               className="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-4"
             >
               <a
-                href="https://t.me/JAMBRIDGE"
+                href={JAMB_WHATSAPP_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#0009af] hover:bg-[#00078a] text-white font-bold text-sm sm:text-[15px] shadow-lg shadow-black/20 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl active:translate-y-0"
+                className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold text-sm sm:text-[15px] shadow-lg shadow-black/20 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl active:translate-y-0"
               >
-                <TelegramIcon size={19} />
-                <span>Join Telegram Group (@JAMBRIDGE)</span>
+                <WhatsAppIcon size={19} />
+                <span>Join WhatsApp Group</span>
                 <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-1" />
               </a>
             </motion.div>
@@ -94,7 +97,7 @@ export default function JambBanner() {
             className="shrink-0"
           >
             <motion.a
-              href="https://t.me/JAMBRIDGE"
+              href={JAMB_WHATSAPP_LINK}
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ y: -4, transition: { duration: 0.2 } }}
@@ -102,16 +105,16 @@ export default function JambBanner() {
             >
               <div className="w-36 h-36 sm:w-44 sm:h-44 relative bg-gray-50 rounded-xl overflow-hidden flex items-center justify-center border border-gray-100">
                 <Image
-                  src="/jamb-qr.png"
-                  alt="Scan QR code to join JAMBRIDGE on Telegram"
+                  src="/jamb-whatsapp-qr.png"
+                  alt="Scan QR code to join JAMB 2027 prep group on WhatsApp"
                   width={176}
                   height={176}
                   className="w-full h-full object-contain p-1.5 transition-transform duration-300 group-hover:scale-105"
                 />
               </div>
-              <div className="mt-2.5 text-center flex items-center justify-center gap-1.5 text-xs font-bold text-[#0009af] group-hover:underline">
-                <Send size={13} className="transition-transform duration-200 group-hover:translate-x-0.5" />
-                <span>t.me/JAMBRIDGE</span>
+              <div className="mt-2.5 text-center flex items-center justify-center gap-1.5 text-xs font-bold text-[#128C7E] group-hover:underline">
+                <WhatsAppIcon size={13} />
+                <span>chat.whatsapp.com</span>
               </div>
             </motion.a>
           </motion.div>

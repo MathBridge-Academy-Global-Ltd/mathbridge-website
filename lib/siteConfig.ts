@@ -3,15 +3,15 @@
  */
 
 const rawSiteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://mathbridgeacademy-rho.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://www.mathbridgeacademy.org";
 
 // Ensure no trailing slash for consistent URL composition
 export const siteUrl = rawSiteUrl.replace(/\/+$/, "");
 
 export const siteConfig = {
-  name: "MathBridge",
+  name: "MathBridge Academy",
   legalName: "MathBridge Academy Global Ltd",
-  shortName: "MathBridge Academy",
+  shortName: "MathBridge",
   url: siteUrl,
   ogImage: `${siteUrl}/og-image-mathbridge.png`,
   logo: `${siteUrl}/mathbridge-logo.png`,
@@ -25,17 +25,25 @@ export const siteConfig = {
   instagramUrl: "https://www.instagram.com/mathbridge.academy",
   tiktokUrl: "https://www.tiktok.com/@mathbridge",
 
-  defaultTitle: "MathBridge | Expert 1-on-1 Online Tutoring | GCSE, WAEC, SAT & A-Levels",
-  titleTemplate: "%s | MathBridge",
+  defaultTitle: "MathBridge Academy | 1-on-1 Online Tutoring | MathBridge Academy Global",
+  titleTemplate: "%s | MathBridge Academy",
   defaultDescription:
-    "MathBridge delivers world class personalized 1-on-1 online tutoring in Mathematics, Physics, Chemistry, Biology, and English. Proven exam preparation for GCSE, IGCSE, WAEC, JAMB 2027, SAT, and A-Levels with top vetted tutors.",
+    "MathBridge Academy (MathBridge Academy Global) is the official website for premier 1-on-1 online tutoring in Mathematics, Sciences, and English for GCSE, WAEC, JAMB 2027, SAT, and A-Levels.",
 
   keywords: [
-    // Brand keywords
+    // Target Brand Search Variations
     "MathBridge",
+    "Mathbridge",
     "MathBridge Academy",
+    "Mathbridge Academy",
+    "MathBridge Academy Global",
+    "Mathbridge Academy Global",
+    "MathBridge Academy Global Ltd",
+    "Mathbridge Academy Global Ltd",
     "MathBridge Online Tutoring",
     "MathBridge Tutors",
+    "www.mathbridgeacademy.org",
+    "mathbridgeacademy.org",
     
     // Core Subject Keywords
     "Online Maths Tutor",

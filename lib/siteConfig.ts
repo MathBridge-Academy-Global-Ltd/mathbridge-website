@@ -25,13 +25,13 @@ export const siteConfig = {
   instagramUrl: "https://www.instagram.com/mathbridge.academy",
   tiktokUrl: "https://www.tiktok.com/@mathbridge",
 
-  defaultTitle: "MathBridge Academy | 1-on-1 Online Tutoring | MathBridge Academy Global",
+  defaultTitle: "MathBridge Academy | MathBridge Academy Global | 1-on-1 Online Tutoring",
   titleTemplate: "%s | MathBridge Academy",
   defaultDescription:
-    "MathBridge Academy (MathBridge Academy Global) is the official website for premier 1-on-1 online tutoring in Mathematics, Sciences, and English for GCSE, WAEC, JAMB 2027, SAT, and A-Levels.",
+    "MathBridge Academy Global Ltd — premier 1-on-1 online tutoring for GCSE, WAEC, JAMB 2027, SAT & A-Levels. Search 'MathBridge', 'Mathbridge Academy' or 'Mathbridge Academy Global' to find us. Expert tutors in Maths, Physics, Chemistry, Biology & English.",
 
   keywords: [
-    // Target Brand Search Variations
+    // ── Brand / Exact-Match Queries ──────────────────────────────────────────
     "MathBridge",
     "Mathbridge",
     "MathBridge Academy",
@@ -42,10 +42,17 @@ export const siteConfig = {
     "Mathbridge Academy Global Ltd",
     "MathBridge Online Tutoring",
     "MathBridge Tutors",
+    "MathBridge tutor",
     "www.mathbridgeacademy.org",
     "mathbridgeacademy.org",
-    
-    // Core Subject Keywords
+    "mathbridge academy website",
+    "mathbridge academy official site",
+    "mathbridge academy contact",
+    "mathbridge academy review",
+    "mathbridge academy global tutoring",
+    "mathbridge tutor reviews",
+
+    // ── Core Subject Keywords ────────────────────────────────────────────────
     "Online Maths Tutor",
     "Online Mathematics Tutoring",
     "GCSE Maths Tutor",
@@ -55,8 +62,11 @@ export const siteConfig = {
     "GCSE Biology Tutor",
     "Online English Language Tutor",
     "STEM Tutoring Online",
+    "online math tutoring",
+    "private math tutor online",
+    "best online math tutor",
 
-    // Exam Boards & Qualifications
+    // ── Exam Boards & Qualifications ─────────────────────────────────────────
     "WAEC Online Tutoring",
     "WAEC Mathematics Prep",
     "JAMB 2027 Prep Group",
@@ -70,14 +80,25 @@ export const siteConfig = {
     "KS1 KS2 KS3 Tutoring",
     "11 Plus Tutoring",
     "13 Plus Exam Prep",
+    "NECO exam preparation",
+    "JAMB CBT tutorial",
+    "IELTS tutoring online",
 
-    // Value Proposition & Intent
+    // ── Value Proposition & Intent ────────────────────────────────────────────
     "1-on-1 Online Tutoring",
     "Private Online Tutor Nigeria UK US",
     "Personalized Learning Program",
     "Affordable Online Tutoring",
     "Live Interactive Whiteboard Tutoring",
     "Best Online Tutors for Math and Science",
+    "top rated online tutor Nigeria",
+    "online tutor for secondary school",
+    "online tutoring for Nigerian students",
+    "online tutoring for UK students",
+    "online tutoring for US students",
+    "tutoring academy Nigeria",
+    "tutoring academy UK",
+    "online education Nigeria",
   ],
 
   locale: "en_US",

@@ -6,7 +6,7 @@ import { siteConfig, siteUrl } from "@/lib/siteConfig";
 export function getOrganizationJsonLd() {
   return {
     "@context": "https://schema.org",
-    "@type": "EducationalOrganization",
+    "@type": ["EducationalOrganization", "LocalBusiness"],
     "@id": `${siteUrl}/#organization`,
     name: siteConfig.name,
     legalName: siteConfig.legalName,
@@ -21,6 +21,7 @@ export function getOrganizationJsonLd() {
       "MathBridge Academy Global Ltd",
     ],
     url: siteUrl,
+    foundingDate: "2025",
     logo: {
       "@type": "ImageObject",
       url: siteConfig.logo,
@@ -31,6 +32,32 @@ export function getOrganizationJsonLd() {
     description: siteConfig.defaultDescription,
     email: siteConfig.email,
     telephone: siteConfig.phone,
+    areaServed: [
+      { "@type": "Country", name: "Nigeria" },
+      { "@type": "Country", name: "United Kingdom" },
+      { "@type": "Country", name: "United States" },
+      { "@type": "Country", name: "Canada" },
+      { "@type": "Country", name: "Ghana" },
+    ],
+    knowsAbout: [
+      "Mathematics",
+      "Physics",
+      "Chemistry",
+      "Biology",
+      "English Language",
+      "GCSE Tutoring",
+      "IGCSE Tutoring",
+      "A-Level Tutoring",
+      "WAEC Preparation",
+      "NECO Preparation",
+      "JAMB Preparation",
+      "SAT Preparation",
+      "Digital SAT",
+      "11-Plus Tutoring",
+      "Online Tutoring",
+      "1-on-1 Online Tutoring",
+    ],
+    serviceType: "Online Academic Tutoring",
     sameAs: [
       siteConfig.instagramUrl,
       siteConfig.tiktokUrl,
@@ -138,6 +165,14 @@ export function getWebSiteJsonLd() {
       "@id": `${siteUrl}/#organization`,
     },
     inLanguage: "en-US",
+    potentialAction: {
+      "@type": "SearchAction",
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: `${siteUrl}/?s={search_term_string}`,
+      },
+      "query-input": "required name=search_term_string",
+    },
   };
 }
 

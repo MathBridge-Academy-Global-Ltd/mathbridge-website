@@ -30,13 +30,15 @@ export const metadata: Metadata = {
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.creator,
   publisher: siteConfig.publisher,
+  category: "education",
+  classification: "Online Tutoring Service",
   formatDetection: {
     email: false,
     address: false,
     telephone: false,
   },
   alternates: {
-    canonical: "/",
+    canonical: siteConfig.url,
   },
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
@@ -44,9 +46,11 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    nocache: false,
     googleBot: {
       index: true,
       follow: true,
+      noimageindex: false,
       "max-video-preview": -1,
       "max-image-preview": "large",
       "max-snippet": -1,
@@ -64,7 +68,7 @@ export const metadata: Metadata = {
         url: "/og-image-mathbridge.png",
         width: 1200,
         height: 630,
-        alt: "MathBridge - Expert 1-on-1 Online Tutoring",
+        alt: "MathBridge Academy – Expert 1-on-1 Online Tutoring | GCSE, WAEC, JAMB, SAT & A-Levels",
       },
     ],
   },
@@ -73,18 +77,12 @@ export const metadata: Metadata = {
     title: siteConfig.defaultTitle,
     description: siteConfig.defaultDescription,
     images: ["/og-image-mathbridge.png"],
-    creator: "@mathbridge",
+    creator: "@mathbridgeacademy",
+    site: "@mathbridgeacademy",
   },
-  icons: {
-    icon: [
-      { url: "/favicon-mathbridge.png", type: "image/png" },
-      { url: "/favicon-mathbridge.png" },
-    ],
-    shortcut: "/favicon-mathbridge.png",
-    apple: [
-      { url: "/favicon-mathbridge.png", sizes: "180x180", type: "image/png" },
-    ],
-  },
+  // Icons are served via Next.js file-convention:
+  // app/favicon.ico, app/icon.png, app/apple-icon.png
+  // No manual icons block needed — Next.js auto-injects the correct <link> tags.
 };
 
 export default function RootLayout({

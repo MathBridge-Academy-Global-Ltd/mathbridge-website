@@ -12,26 +12,31 @@ import { getFaqJsonLd } from "@/lib/seo/jsonLd";
 import { siteConfig } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
+  title: "MathBridge Academy | MathBridge Academy Global | Official Site",
+  description:
+    "MathBridge Academy Global — expert 1-on-1 online tutoring for GCSE, WAEC, JAMB 2027, SAT & A-Levels. Find us by searching 'MathBridge', 'Mathbridge Academy' or 'Mathbridge Academy Global'. Book a session today.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: siteConfig.defaultTitle,
-    description: siteConfig.defaultDescription,
-    url: "/",
+    title: "MathBridge Academy | MathBridge Academy Global | Official Site",
+    description:
+      "MathBridge Academy Global — expert 1-on-1 online tutoring for GCSE, WAEC, JAMB 2027, SAT & A-Levels. Find us by searching 'MathBridge', 'Mathbridge Academy' or 'Mathbridge Academy Global'.",
+    url: siteConfig.url,
     images: [
       {
         url: "/og-image-mathbridge.png",
         width: 1200,
         height: 630,
-        alt: "MathBridge - Expert 1-on-1 Online Tutoring | GCSE, WAEC, SAT & A-Levels",
+        alt: "MathBridge Academy – Expert 1-on-1 Online Tutoring | GCSE, WAEC, SAT & A-Levels",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: siteConfig.defaultTitle,
-    description: siteConfig.defaultDescription,
+    title: "MathBridge Academy | MathBridge Academy Global | Official Site",
+    description:
+      "MathBridge Academy Global — expert 1-on-1 online tutoring for GCSE, WAEC, JAMB 2027, SAT & A-Levels.",
     images: ["/og-image-mathbridge.png"],
   },
 };

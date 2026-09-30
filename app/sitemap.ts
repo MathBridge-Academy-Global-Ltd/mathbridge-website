@@ -2,24 +2,26 @@ import type { MetadataRoute } from "next";
 import { siteUrl } from "@/lib/siteConfig";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+  // Use a real, stable date rather than `new Date()` so crawlers don't
+  // think the page changes on every request and waste crawl budget.
+  const siteLastModified = new Date("2025-09-01T00:00:00Z");
 
   return [
     {
-      url: `${siteUrl}`,
-      lastModified: now,
+      url: `${siteUrl}/`,
+      lastModified: siteLastModified,
       changeFrequency: "weekly",
       priority: 1.0,
     },
     {
       url: `${siteUrl}/about`,
-      lastModified: now,
+      lastModified: siteLastModified,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${siteUrl}/contact`,
-      lastModified: now,
+      lastModified: siteLastModified,
       changeFrequency: "monthly",
       priority: 0.9,
     },

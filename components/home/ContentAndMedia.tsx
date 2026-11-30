@@ -8,11 +8,11 @@ import WavyText from "@/components/WavyText";
 
 const reels: ReelItem[] = [
   {
-    embedUrl: "https://www.instagram.com/reel/DZ7kw_8SsEB/embed/?autoplay=1",
-    postUrl: "https://www.instagram.com/mathbridge.academy/reel/DZ7kw_8SsEB/",
-    title: "JAMB Surd Question Solved",
+    embedUrl: "https://www.instagram.com/reel/DgKJ830SKAg/embed/",
+    postUrl: "https://www.instagram.com/reel/DgKJ830SKAg/?utm_source=ig_web_copy_link&bqrl=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+    title: "After School Programme",
     description:
-      "Watch how we break down a tricky JAMB surd question step by step, making complex concepts simple and exam ready for every student.",
+      "Our After-School Programme pairs your child with experienced tutors for personalised lessons and regular progress reports — so they learn with real confidence.",
   },
   {
     embedUrl: "https://www.instagram.com/reel/Db3TRUMKH6A/embed/",
@@ -22,11 +22,11 @@ const reels: ReelItem[] = [
       "Everything you need to know about SAT registration and how MathBridge prepares students with structured, results driven tutorial sessions.",
   },
   {
-    embedUrl: "https://www.instagram.com/reel/DcZBAM6K1mJ/embed/",
-    postUrl: "https://www.instagram.com/mathbridge.academy/reel/DcZBAM6K1mJ/",
-    title: "Our Anniversary Celebration",
+    embedUrl: "https://www.instagram.com/reel/DdUBSp7sLS_/embed/",
+    postUrl: "https://www.instagram.com/reel/DdUBSp7sLS_/?utm_source=ig_web_copy_link&jplx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+    title: "How We Build Confidence in Students",
     description:
-      "A look back at the milestones, the students, and the journey — celebrating another year of transforming maths education globally.",
+      "At MathBridge, we help students understand what they're learning, build confidence, and recognise what they're capable of — with the right guidance every step of the way."
   },
 ];
 

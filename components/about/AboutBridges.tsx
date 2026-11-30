@@ -108,12 +108,6 @@ const allStaff: StaffMember[] = [
     image: "/images/about/staffs/others/favour-others.jpg",
     deptIds: ["others"], deptColor: "#374151",
   },
-  {
-    name: "Milare", role: "Customer Success and Retention Manager",
-    bio: "Supports students and parents from onboarding through every stage of learning.",
-    image: "/images/about/staffs/others/milare-others.jpg",
-    deptIds: ["others"], deptColor: "#374151",
-  },
 ];
 
 /* ─────────────────── Staff Card ─────────────────── */
@@ -154,11 +148,10 @@ function StaffCard({
       exit={{ opacity: 0, y: -8 }}
       transition={{ duration: 0.4, delay: index * 0.045, ease: [0.22, 1, 0.36, 1] }}
       whileHover={{ y: -5, transition: { duration: 0.18 } }}
-      className={`group relative rounded-2xl overflow-hidden border flex flex-col h-full transition-[border-color,box-shadow] duration-200 hover:shadow-[0_8px_28px_-8px_rgba(0,0,0,0.13)] ${
-        isCEO
+      className={`group relative rounded-2xl overflow-hidden border flex flex-col h-full transition-[border-color,box-shadow] duration-200 hover:shadow-[0_8px_28px_-8px_rgba(0,0,0,0.13)] ${isCEO
           ? "bg-[#f1aa00]/[0.02] border-[#f1aa00]/30 hover:border-[#f1aa00]/60"
           : "bg-white border-gray-100 hover:border-gray-200"
-      }`}
+        }`}
     >
       {pillLabel && (
         <div
@@ -199,15 +192,15 @@ export default function AboutBridges() {
     activeTab === "all"
       ? allStaff
       : activeTab === "hods"
-      ? allStaff.filter((s) => s.isHOD)
-      : activeTab === "others"
-      ? [
-          // 1. Core Support Team first
-          ...allStaff.filter((s) => s.deptIds.includes("others") && !s.supportRole),
-          // 2. Cross-functional Dev & Admin staff at the end
-          ...allStaff.filter((s) => s.deptIds.includes("others") && s.supportRole),
-        ]
-      : allStaff.filter((s) => s.deptIds.includes(activeTab));
+        ? allStaff.filter((s) => s.isHOD)
+        : activeTab === "others"
+          ? [
+            // 1. Core Support Team first
+            ...allStaff.filter((s) => s.deptIds.includes("others") && !s.supportRole),
+            // 2. Cross-functional Dev & Admin staff at the end
+            ...allStaff.filter((s) => s.deptIds.includes("others") && s.supportRole),
+          ]
+          : allStaff.filter((s) => s.deptIds.includes(activeTab));
 
   const scrollTabs = (dir: "left" | "right") => {
     tabsRef.current?.scrollBy({ left: dir === "left" ? -120 : 120, behavior: "smooth" });

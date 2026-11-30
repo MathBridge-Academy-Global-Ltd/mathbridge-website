@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Montserrat, Kavoon } from "next/font/google";
+import localFont from "next/font/local";
+import { Kavoon } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -7,10 +8,36 @@ import Preloader from "@/components/Preloader";
 import { siteConfig } from "@/lib/siteConfig";
 import { getOrganizationJsonLd, getWebSiteJsonLd } from "@/lib/seo/jsonLd";
 
-const montserrat = Montserrat({
+const montserrat = localFont({
   variable: "--font-montserrat",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
+  display: "swap",
+  src: [
+    {
+      path: "./fonts/montserrat-cyrillic-ext.woff2",
+      weight: "100 900",
+      style: "normal",
+    },
+    {
+      path: "./fonts/montserrat-cyrillic.woff2",
+      weight: "100 900",
+      style: "normal",
+    },
+    {
+      path: "./fonts/montserrat-vietnamese.woff2",
+      weight: "100 900",
+      style: "normal",
+    },
+    {
+      path: "./fonts/montserrat-latin-ext.woff2",
+      weight: "100 900",
+      style: "normal",
+    },
+    {
+      path: "./fonts/montserrat-latin.woff2",
+      weight: "100 900",
+      style: "normal",
+    },
+  ],
 });
 
 const kavoon = Kavoon({

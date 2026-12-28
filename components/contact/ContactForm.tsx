@@ -4,6 +4,7 @@ import { ArrowRight, Loader2 } from "lucide-react";
 import { motion } from "framer-motion";
 import { useContactForm } from "@/hooks/useContactForm";
 import { contactServices } from "@/lib/contact/contactSchema";
+import ReCaptcha from "@/components/contact/ReCaptcha";
 
 export default function ContactForm() {
   const {
@@ -12,9 +13,10 @@ export default function ContactForm() {
     isSubmitting,
     submitSuccess,
     submitError,
+    onCaptchaChange,
+    captchaError,
+    captchaResetSignal,
   } = useContactForm();
-
-
 
   return (
     <motion.div
@@ -181,6 +183,27 @@ export default function ContactForm() {
               {...register("message")}
               className="w-full px-4 py-3 rounded-xl text-sm bg-[#FAFBFF] border border-gray-200 transition-all duration-200 focus:outline-none focus:border-[#0009af] focus:ring-2 focus:ring-[#0009af]/10 focus:bg-white resize-none"
             />
+          </div>
+
+          {/* Honeypot — hidden from people and screen readers; bots that fill it are ignored */}
+          <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
+            <label htmlFor="website">Website</label>
+            <input id="website" type="text" tabIndex={-1} autoComplete="off" {...register("website")} />
+          </div>
+
+          {/* reCAPTCHA — "I'm not a robot" */}
+          <div className="space-y-1.5">
+            <ReCaptcha
+              onChange={onCaptchaChange}
+              resetSignal={captchaResetSignal}
+              hasError={!!captchaError}
+            />
+            {captchaError && (
+              <p className="text-xs text-red-500 flex items-center gap-1">
+                <span className="w-1 h-1 rounded-full bg-red-500 inline-block shrink-0" />
+                {captchaError}
+              </p>
+            )}
           </div>
 
           {/* Status banners */}

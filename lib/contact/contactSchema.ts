@@ -6,6 +6,8 @@ export const contactFormSchema = z.object({
   phone: z.string().min(8, "Please enter a valid phone number"),
   service: z.string().min(1, "Please select a service"),
   message: z.string().optional(),
+  // Honeypot: hidden from people, so only bots fill it in.
+  website: z.string().optional(),
 });
 
 export type ContactFormData = z.infer<typeof contactFormSchema>;

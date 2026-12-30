@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, Sparkles } from "lucide-react";
 import WavyText from "@/components/WavyText";
@@ -64,10 +65,10 @@ export default function JambBanner() {
             </h2>
 
             <p className="mt-3 text-sm sm:text-base text-emerald-100/90 leading-relaxed">
-              Connect with fellow 2027 candidates for a free trial class, live problem solving sessions, and step by step guidance to master your exam early.
+              Try three free classes on 4, 5 and 6 January, then join live evening classes in English, Maths, Physics, Chemistry and Biology until 13 March.
             </p>
 
-            {/* CTA Button */}
+            {/* CTA Buttons */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -75,15 +76,21 @@ export default function JambBanner() {
               transition={{ duration: 0.5, delay: 0.2 }}
               className="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-4"
             >
+              <Link
+                href="/jamb"
+                className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-primaryGold hover:brightness-105 text-gray font-bold text-sm sm:text-[15px] shadow-lg shadow-black/20 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl active:translate-y-0"
+              >
+                <span>See Timetable &amp; Enrol</span>
+                <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-1" />
+              </Link>
               <a
                 href={JAMB_WHATSAPP_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold text-sm sm:text-[15px] shadow-lg shadow-black/20 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl active:translate-y-0"
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full border border-white/40 hover:border-white hover:bg-white/10 text-white font-bold text-sm sm:text-[15px] transition-all duration-200"
               >
                 <WhatsAppIcon size={19} />
                 <span>Join WhatsApp Group</span>
-                <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-1" />
               </a>
             </motion.div>
           </motion.div>

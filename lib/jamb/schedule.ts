@@ -16,6 +16,8 @@ export type SubjectId = keyof typeof subjects;
 export interface ClassDay {
   date: string;
   subject: SubjectId;
+  /** Shown under the subject when known */
+  topic?: string;
   isFree: boolean;
 }
 
@@ -25,12 +27,28 @@ const WEEK_COUNT = 10;
 const FIRST_PAID_DATE = "2027-01-07";
 const WEEKDAY_SUBJECTS: SubjectId[] = ["english", "maths", "physics", "chemistry", "biology"];
 
+/**
+ * Topic for each class date. Add the real ones from MathBridge here.
+ * The samples only show in development, so students never see them.
+ */
+const topics: Record<string, string> =
+  process.env.NODE_ENV === "development"
+    ? {
+        "2027-01-04": "Sample: Comprehension and summary",
+        "2027-01-05": "Sample: Indices, logarithms and surds",
+        "2027-01-06": "Sample: Motion in a straight line",
+        "2027-01-07": "Sample: Atomic structure and bonding",
+        "2027-01-08": "Sample: Cell structure and organisation, including movement in and out of cells",
+        "2027-01-09": "Sample: Lexis and structure",
+      }
+    : {};
+
 /** Ten weeks of classes, Monday to Saturday. Saturdays alternate, English first. */
 export const classWeeks: ClassDay[][] = Array.from({ length: WEEK_COUNT }, (_, week) => {
   const saturday: SubjectId = week % 2 === 0 ? "english" : "maths";
   return [...WEEKDAY_SUBJECTS, saturday].map((subject, day) => {
     const date = new Date(FIRST_MONDAY + (week * 7 + day) * DAY_MS).toISOString().slice(0, 10);
-    return { date, subject, isFree: date < FIRST_PAID_DATE };
+    return { date, subject, topic: topics[date], isFree: date < FIRST_PAID_DATE };
   });
 });
 
@@ -41,11 +59,13 @@ export const passes = [
   { id: "day", name: "Day", price: 500, classCount: 1, covers: "1 class day, that day’s subject only" },
   { id: "week", name: "Week", price: 2400, classCount: 6, covers: "6 class days, all five subjects" },
   { id: "month", name: "Month", price: 8500, classCount: 24, covers: "24 class days, all five subjects" },
-  { id: "until-jamb", name: "Until JAMB", price: 18000, classCount: null, covers: "Every class to 13 March" },
+  { id: "until_jamb", name: "Until JAMB", price: 18000, classCount: null, covers: "Every class to 13 March" },
 ] as const;
 
 export type Pass = (typeof passes)[number];
 export type PassId = Pass["id"];
+/** What the pass picker and summary need to show a pass */
+export type PassOption = Pick<Pass, "id" | "name" | "covers"> & { price: number };
 export const passIds = passes.map((pass) => pass.id) as [PassId, ...PassId[]];
 
 const UNTIL_JAMB_SALE_ENDS = Date.parse("2027-01-17T00:00:00+01:00");
@@ -69,6 +89,10 @@ export function getPassClasses(pass: Pass, now: number, after = ""): ClassDay[] 
   if (pass.classCount === null) return now < UNTIL_JAMB_SALE_ENDS ? remaining : [];
   return remaining.length >= pass.classCount ? remaining.slice(0, pass.classCount) : [];
 }
+
+/** Every class from `first` to `last`, both included */
+export const getClassesBetween = (first: string, last: string) =>
+  classWeeks.flat().filter(({ date }) => date >= first && date <= last);
 
 const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const MONTHS = ["January", "February", "March"];

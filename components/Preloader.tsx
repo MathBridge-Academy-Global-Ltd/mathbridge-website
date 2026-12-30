@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface PreloaderProps {
@@ -14,10 +15,14 @@ export default function Preloader({
   durationMs = 3000,
   onComplete,
 }: PreloaderProps) {
-  const [show, setShow] = useState(true);
+  const pathname = usePathname();
+  // Visits that start on a JamBridge page, such as a return from Paystack, skip the intro
+  const [show, setShow] = useState(!pathname.startsWith("/jamb"));
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (!show) return;
+
     // Lock background scroll during preloader
     document.body.style.overflow = "hidden";
 
@@ -36,7 +41,7 @@ export default function Preloader({
       clearTimeout(timer);
       document.body.style.overflow = "";
     };
-  }, [durationMs]);
+  }, [durationMs, show]);
 
   return (
     <AnimatePresence onExitComplete={onComplete}>

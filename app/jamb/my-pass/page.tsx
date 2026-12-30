@@ -6,7 +6,7 @@ import WavyText from "@/components/WavyText";
 
 export const metadata: Metadata = {
   title: "My JamBridge Pass",
-  description: "Check your JamBridge 2027 pass and renew it with the phone number you enrolled with.",
+  description: "Renew your JamBridge 2027 pass with the phone number you enrolled with.",
   alternates: {
     canonical: "/jamb/my-pass",
   },
@@ -23,7 +23,7 @@ export default function MyPassPage() {
             Renew your <WavyText text="pass" />
           </h1>
           <p className="mt-5 leading-relaxed text-emerald-50/85 sm:text-lg">
-            Enter the phone number you enrolled with to see your pass and add more classes.
+            Enter the phone number you enrolled with to see your new class dates and choose a pass.
           </p>
         </div>
       </section>

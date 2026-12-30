@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Mail, Phone, ChevronRight } from "lucide-react";
 import { WhatsAppIcon, InstagramIcon, TikTokIcon } from "@/components/icons";
+import { siteConfig } from "@/lib/siteConfig";
 
 const pageLinks = [
   { href: "/", label: "Home" },
@@ -127,7 +128,10 @@ export default function Footer() {
       <div className="relative z-10 border-t border-white/[0.12]">
         <div className="max-w-[1280px] mx-auto px-6 py-5 flex items-center justify-between flex-wrap gap-3">
           <p className="text-[0.875rem] text-white/50 m-0">
-            &copy; {new Date().getFullYear()} MathBridge. All rights reserved.
+            &copy; {new Date().getFullYear()} {siteConfig.legalName}. All rights reserved.
+            {siteConfig.businessAddress && (
+              <span className="mt-1 block">{siteConfig.businessAddress}</span>
+            )}
           </p>
           <p className="text-[0.875rem] text-white/80 font-bold m-0">
             Empowering learners, one session at a time.

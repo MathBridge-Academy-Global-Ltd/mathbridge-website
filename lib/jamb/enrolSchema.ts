@@ -20,12 +20,13 @@ export const enrolSchema = z.object({
 export type EnrolInput = z.input<typeof enrolSchema>;
 export type EnrolData = z.output<typeof enrolSchema>;
 
-/** The email is only asked for, and so only present, on a new device */
-export const findPassSchema = z.object({ phone, email: email.optional() });
+export const findPassSchema = z.object({ phone });
 
 export type FindPassInput = z.input<typeof findPassSchema>;
 export type FindPassData = z.output<typeof findPassSchema>;
 
-export const renewSchema = z.object({ pass });
+/** The email is only asked for, and so only present, when the server says it needs one */
+export const renewSchema = z.object({ pass, email: email.optional() });
 
 export type RenewInput = z.input<typeof renewSchema>;
+export type RenewData = z.output<typeof renewSchema>;

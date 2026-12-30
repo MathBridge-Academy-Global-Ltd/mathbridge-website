@@ -3,44 +3,44 @@
 import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import FormField from "@/components/jamb/FormField";
 import PassPicker from "@/components/jamb/PassPicker";
 import PassSummary from "@/components/jamb/PassSummary";
-import { useCurrentMinute } from "@/hooks/useCurrentMinute";
-import { renewSchema, type RenewInput } from "@/lib/jamb/enrolSchema";
-import type { StudentPass } from "@/lib/jamb/findPass";
-import {
-  formatDate,
-  formatWeekday,
-  getPassClasses,
-  isClassOver,
-  passes,
-} from "@/lib/jamb/schedule";
+import { renewSchema, type RenewData, type RenewInput } from "@/lib/jamb/enrolSchema";
+import type { StudentLookup } from "@/lib/jamb/findPass";
+import { getClassesBetween, passes } from "@/lib/jamb/schedule";
 
 interface RenewFormProps {
   phone: string;
-  current: StudentPass;
+  student: StudentLookup;
   onChangeNumber: () => void;
 }
 
-export default function RenewForm({ phone, current, onChangeNumber }: RenewFormProps) {
-  const now = useCurrentMinute();
+export default function RenewForm({ phone, student, onChangeNumber }: RenewFormProps) {
   const [showNotOpen, setShowNotOpen] = useState(false);
   const {
     register,
     handleSubmit,
     control,
     formState: { errors },
-  } = useForm<RenewInput>({ resolver: zodResolver(renewSchema) });
+  } = useForm<RenewInput, unknown, RenewData>({
+    resolver: zodResolver(renewSchema),
+    defaultValues: student.needsEmail ? { email: "" } : {},
+  });
+
+  // Prices, dates and availability all come from the lookup
+  const options = passes.flatMap((pass) => {
+    const offer = student.passes.find(({ passType }) => passType === pass.id);
+    return offer?.available ? [{ ...pass, price: offer.price }] : [];
+  });
 
   const selectedId = useWatch({ control, name: "pass" });
-  const selectedPass = passes.find((pass) => pass.id === selectedId);
+  const selectedPass = options.find((pass) => pass.id === selectedId);
+  const selectedOffer = student.passes.find(({ passType }) => passType === selectedId);
   const selectedClasses =
-    selectedPass && now !== null ? getPassClasses(selectedPass, now, current.lastClass) : [];
-
-  const currentName = passes.find((pass) => pass.id === current.passId)?.name;
-  const hasEnded = now !== null && isClassOver(current.lastClass, now);
-  const canRenew =
-    now === null || passes.some((pass) => getPassClasses(pass, now, current.lastClass).length > 0);
+    selectedOffer?.firstClass && selectedOffer.lastClass
+      ? getClassesBetween(selectedOffer.firstClass, selectedOffer.lastClass)
+      : [];
 
   // UI only for now: replace with the call that starts the Paystack payment.
   const onSubmit = () => setShowNotOpen(true);
@@ -48,41 +48,25 @@ export default function RenewForm({ phone, current, onChangeNumber }: RenewFormP
   return (
     <div className="space-y-10">
       <section
-        aria-labelledby="current-pass"
-        className="rounded-lg border-2 border-emerald-800 bg-white"
+        aria-labelledby="student-name"
+        className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-lg border-2 border-emerald-800 bg-white p-5"
       >
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-emerald-800 bg-emerald-50 px-5 py-4">
-          <h2 id="current-pass" className="text-lg font-extrabold text-emerald-900">
-            Your {currentName} pass
+        <div>
+          <h2 id="student-name" className="text-xl font-extrabold text-emerald-900">
+            Welcome back, {student.name}
           </h2>
-          {hasEnded && (
-            <p className="rounded bg-gray/10 px-2.5 py-1 text-xs font-bold text-gray">Ended</p>
-          )}
+          <p className="mt-1 text-sm text-gray/70">{phone}</p>
         </div>
-        <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 p-5 text-sm">
-          <dt className="text-gray/70">WhatsApp number</dt>
-          <dd className="text-right font-bold">
-            {phone}{" "}
-            <button
-              type="button"
-              onClick={onChangeNumber}
-              className="ml-2 font-semibold text-emerald-800 underline underline-offset-4"
-            >
-              Change
-            </button>
-          </dd>
-          <dt className="text-gray/70">First class</dt>
-          <dd className="text-right font-bold">
-            {formatWeekday(current.firstClass)} {formatDate(current.firstClass)}
-          </dd>
-          <dt className="text-gray/70">Last class</dt>
-          <dd className="text-right font-bold">
-            {formatWeekday(current.lastClass)} {formatDate(current.lastClass)}
-          </dd>
-        </dl>
+        <button
+          type="button"
+          onClick={onChangeNumber}
+          className="py-2 text-sm font-semibold text-emerald-800 underline underline-offset-4"
+        >
+          Not you? Change number
+        </button>
       </section>
 
-      {canRenew ? (
+      {options.length > 0 ? (
         <form
           noValidate
           onSubmit={handleSubmit(onSubmit)}
@@ -94,15 +78,25 @@ export default function RenewForm({ phone, current, onChangeNumber }: RenewFormP
               legend="Renew with"
               registration={register("pass")}
               error={errors.pass?.message}
-              now={now}
-              after={current.lastClass}
+              options={options}
             />
             <p className="mt-4 text-sm leading-relaxed text-gray/70">
-              {hasEnded
-                ? "Your new pass starts from the next class."
-                : "Your new classes are added after your current pass, so you lose nothing by renewing early."}
+              If you still have a pass, your new classes start after it, so you lose nothing by
+              renewing early.
             </p>
           </div>
+
+          {student.needsEmail && (
+            <FormField
+              id="renew-email"
+              label="Receipt email"
+              type="email"
+              autoComplete="email"
+              hint="Paystack sends your receipt here."
+              error={errors.email?.message}
+              {...register("email")}
+            />
+          )}
 
           <div className="space-y-5 rounded-lg border-2 border-emerald-800 bg-white p-5">
             <div aria-live="polite">
@@ -122,9 +116,7 @@ export default function RenewForm({ phone, current, onChangeNumber }: RenewFormP
           </div>
         </form>
       ) : (
-        <p className="leading-relaxed text-gray/80">
-          There are no more passes to buy after your current one.
-        </p>
+        <p className="leading-relaxed text-gray/80">There are no passes left for you to buy.</p>
       )}
     </div>
   );

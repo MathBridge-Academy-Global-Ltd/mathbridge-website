@@ -22,7 +22,10 @@ function ClassRow({ day }: { day: ClassDay }) {
         <span className="font-bold text-gray sm:block">{formatWeekday(day.date)}</span>{" "}
         {formatDate(day.date)}
       </p>
-      <h3 className="text-lg font-bold text-emerald-900">{subjects[day.subject].name}</h3>
+      <div>
+        <h3 className="text-lg font-bold text-emerald-900">{subjects[day.subject].name}</h3>
+        {day.topic && <p className="mt-0.5 text-sm leading-relaxed text-gray/70">{day.topic}</p>}
+      </div>
       {day.isFree && (
         <p className="justify-self-start rounded bg-primaryGold px-2.5 py-1 text-xs font-bold text-gray">
           Free class

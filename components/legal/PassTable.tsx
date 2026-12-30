@@ -5,7 +5,7 @@ const termsCoverage: Record<PassId, string> = {
   day: "1 class day",
   week: "6 class days",
   month: "24 class days",
-  "until-jamb": "All classes to 13 March 2027. On sale until 16 January 2027",
+  until_jamb: "All classes to 13 March 2027. On sale until 16 January 2027",
 };
 
 export default function PassTable() {

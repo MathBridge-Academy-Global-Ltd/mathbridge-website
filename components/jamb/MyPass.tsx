@@ -7,27 +7,24 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import FormField from "@/components/jamb/FormField";
 import RenewForm from "@/components/jamb/RenewForm";
 import { findPassSchema, type FindPassData, type FindPassInput } from "@/lib/jamb/enrolSchema";
-import { findPass, type FindPassResult, type StudentPass } from "@/lib/jamb/findPass";
+import { findPass, type FindPassResult, type StudentLookup } from "@/lib/jamb/findPass";
 
 export default function MyPass() {
   const [status, setStatus] = useState<FindPassResult["status"] | null>(null);
-  const [student, setStudent] = useState<{ phone: string; pass: StudentPass } | null>(null);
+  const [found, setFound] = useState<{ phone: string; student: StudentLookup } | null>(null);
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm<FindPassInput, unknown, FindPassData>({
-    resolver: zodResolver(findPassSchema),
-    shouldUnregister: true,
-  });
+  } = useForm<FindPassInput, unknown, FindPassData>({ resolver: zodResolver(findPassSchema) });
 
-  if (student) {
+  if (found) {
     return (
       <RenewForm
-        phone={student.phone}
-        current={student.pass}
+        phone={found.phone}
+        student={found.student}
         onChangeNumber={() => {
-          setStudent(null);
+          setFound(null);
           setStatus(null);
         }}
       />
@@ -37,7 +34,7 @@ export default function MyPass() {
   const onSubmit = async (data: FindPassData) => {
     const result = await findPass(data);
     setStatus(result.status);
-    if (result.status === "found") setStudent({ phone: data.phone, pass: result.pass });
+    if (result.status === "found") setFound({ phone: data.phone, student: result.student });
   };
 
   return (
@@ -54,23 +51,8 @@ export default function MyPass() {
         placeholder="0803 000 0000"
         hint="Use the same number you enrolled with."
         error={errors.phone?.message}
-        {...register("phone", {
-          // A different number starts the check again
-          onChange: () => setStatus(null),
-        })}
+        {...register("phone", { onChange: () => setStatus(null) })}
       />
-      {status === "email-needed" && (
-        <FormField
-          id="pass-email"
-          label="Receipt email"
-          type="email"
-          autoComplete="email"
-          autoFocus
-          hint="This is a new device, so enter the email your Paystack receipt was sent to."
-          error={errors.email?.message}
-          {...register("email")}
-        />
-      )}
       <button
         type="submit"
         disabled={isSubmitting}
@@ -81,7 +63,7 @@ export default function MyPass() {
       <div role="status">
         {status === "not-found" && (
           <p className="rounded-md bg-amber-50 p-4 text-sm leading-relaxed text-amber-950">
-            We could not find a pass with those details. Check them, or{" "}
+            We could not find a pass with that number. Check it, or{" "}
             <Link href="/jamb#enrol" className="font-bold underline underline-offset-4">
               enrol as a new student
             </Link>

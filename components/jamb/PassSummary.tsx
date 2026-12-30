@@ -4,10 +4,10 @@ import {
   formatWeekday,
   subjects,
   type ClassDay,
-  type Pass,
+  type PassOption,
 } from "@/lib/jamb/schedule";
 
-export default function PassSummary({ pass, classes }: { pass?: Pass; classes: ClassDay[] }) {
+export default function PassSummary({ pass, classes }: { pass?: PassOption; classes: ClassDay[] }) {
   if (!pass || classes.length === 0) {
     return <p className="text-sm text-gray/70">Choose a pass to see your exact class dates.</p>;
   }

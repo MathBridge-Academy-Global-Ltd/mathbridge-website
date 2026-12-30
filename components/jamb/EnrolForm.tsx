@@ -24,8 +24,10 @@ export default function EnrolForm() {
     formState: { errors },
   } = useForm<EnrolInput, unknown, EnrolData>({ resolver: zodResolver(enrolSchema) });
 
+  // A pass that is no longer on sale is hidden
+  const passesOnSale = passes.filter((pass) => now === null || getPassClasses(pass, now).length > 0);
   const selectedId = useWatch({ control, name: "pass" });
-  const selectedPass = passes.find((pass) => pass.id === selectedId);
+  const selectedPass = passesOnSale.find((pass) => pass.id === selectedId);
   const selectedClasses = selectedPass && now !== null ? getPassClasses(selectedPass, now) : [];
 
   // UI only for now: replace with the call that starts the Paystack payment.
@@ -43,7 +45,7 @@ export default function EnrolForm() {
           legend="Choose your pass"
           registration={register("pass")}
           error={errors.pass?.message}
-          now={now}
+          options={passesOnSale}
         />
 
         <fieldset>

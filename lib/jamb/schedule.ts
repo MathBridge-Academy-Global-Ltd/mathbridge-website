@@ -27,21 +27,8 @@ const WEEK_COUNT = 10;
 const FIRST_PAID_DATE = "2027-01-07";
 const WEEKDAY_SUBJECTS: SubjectId[] = ["english", "maths", "physics", "chemistry", "biology"];
 
-/**
- * Topic for each class date. Add the real ones from MathBridge here.
- * The samples only show in development, so students never see them.
- */
-const topics: Record<string, string> =
-  process.env.NODE_ENV === "development"
-    ? {
-        "2027-01-04": "Sample: Comprehension and summary",
-        "2027-01-05": "Sample: Indices, logarithms and surds",
-        "2027-01-06": "Sample: Motion in a straight line",
-        "2027-01-07": "Sample: Atomic structure and bonding",
-        "2027-01-08": "Sample: Cell structure and organisation, including movement in and out of cells",
-        "2027-01-09": "Sample: Lexis and structure",
-      }
-    : {};
+/** Topic for each class date, e.g. "2027-01-04": "Concord". Empty until the tutors decide. */
+const topics: Record<string, string> = {};
 
 /** Ten weeks of classes, Monday to Saturday. Saturdays alternate, English first. */
 export const classWeeks: ClassDay[][] = Array.from({ length: WEEK_COUNT }, (_, week) => {

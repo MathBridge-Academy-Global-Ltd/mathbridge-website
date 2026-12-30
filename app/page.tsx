@@ -8,6 +8,7 @@ import FourSteps from "@/components/home/FourSteps";
 import Testimonials from "@/components/home/Testimonials";
 import ContentAndMedia from "@/components/home/ContentAndMedia";
 import JambBanner from "@/components/home/JambBanner";
+import JambStickyBar from "@/components/jamb/JambStickyBar";
 import { getFaqJsonLd } from "@/lib/seo/jsonLd";
 import { siteConfig } from "@/lib/siteConfig";
 
@@ -50,6 +51,7 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
+      <JambStickyBar />
       <Hero />
       <ExamMarquee />
       <Subjects />

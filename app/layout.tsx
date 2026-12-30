@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { Kavoon } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -40,10 +39,11 @@ const montserrat = localFont({
   ],
 });
 
-const kavoon = Kavoon({
-  variable: "--font-kavoon",
-  subsets: ["latin"],
-  weight: ["400"],
+const kavoon = localFont({
+  variable: "--font-kavoon-local",
+  display: "swap",
+  src: "./fonts/kavoon-latin.woff2",
+  weight: "400",
 });
 
 export const metadata: Metadata = {
@@ -121,7 +121,12 @@ export default function RootLayout({
   const websiteJsonLd = getWebSiteJsonLd();
 
   return (
-    <html lang="en" className={`${montserrat.variable} ${kavoon.variable} h-full antialiased`}>
+    // Browser extensions add attributes to <html> before React hydrates; this ignores them on this tag only
+    <html
+      lang="en"
+      className={`${montserrat.variable} ${kavoon.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
       <head>
         <script
           type="application/ld+json"

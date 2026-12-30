@@ -2,11 +2,24 @@ import Image from "next/image";
 import Link from "next/link";
 import { Mail, Phone, ChevronRight } from "lucide-react";
 import { WhatsAppIcon, InstagramIcon, TikTokIcon } from "@/components/icons";
+import { siteConfig } from "@/lib/siteConfig";
 
 const pageLinks = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
+  { href: "/jamb", label: "JAMB 2027" },
   { href: "/contact", label: "Contact" },
+];
+
+const legalLinks = [
+  { href: "/terms", label: "Terms of Service" },
+  { href: "/policy#privacy", label: "Privacy Policy" },
+  { href: "/policy#refund", label: "Refund Policy" },
+];
+
+const linkColumns = [
+  { title: "Pages", links: pageLinks },
+  { title: "Legal", links: legalLinks },
 ];
 
 const contactLinks = [
@@ -59,28 +72,30 @@ export default function Footer() {
 
         {/* Link columns */}
         <div className="flex gap-12 flex-wrap">
-          {/* Pages */}
-          <div className="min-w-[120px]">
-            <h3 className="text-[0.8rem] font-bold text-white/50 uppercase tracking-[0.1em] mb-5">
-              Pages
-            </h3>
-            <ul className="list-none p-0 m-0 flex flex-col gap-3">
-              {pageLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="group flex items-center gap-1.5 text-white/70 text-[0.9375rem] no-underline transition-all duration-400 hover:text-white hover:translate-x-1"
-                  >
-                    <ChevronRight
-                      size={14}
-                      className="w-0 overflow-hidden opacity-0 group-hover:w-3.5 group-hover:opacity-100 transition-all duration-400 shrink-0"
-                    />
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {/* Pages & Legal */}
+          {linkColumns.map(({ title, links }) => (
+            <div key={title} className="min-w-[120px]">
+              <h3 className="text-[0.8rem] font-bold text-white/50 uppercase tracking-[0.1em] mb-5">
+                {title}
+              </h3>
+              <ul className="list-none p-0 m-0 flex flex-col gap-3">
+                {links.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="group flex items-center gap-1.5 text-white/70 text-[0.9375rem] no-underline transition-all duration-400 hover:text-white hover:translate-x-1"
+                    >
+                      <ChevronRight
+                        size={14}
+                        className="w-0 overflow-hidden opacity-0 group-hover:w-3.5 group-hover:opacity-100 transition-all duration-400 shrink-0"
+                      />
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
 
           {/* Contact */}
           <div className="min-w-[160px]">
@@ -113,7 +128,10 @@ export default function Footer() {
       <div className="relative z-10 border-t border-white/[0.12]">
         <div className="max-w-[1280px] mx-auto px-6 py-5 flex items-center justify-between flex-wrap gap-3">
           <p className="text-[0.875rem] text-white/50 m-0">
-            &copy; {new Date().getFullYear()} MathBridge. All rights reserved.
+            &copy; {new Date().getFullYear()} {siteConfig.legalName}. All rights reserved.
+            {siteConfig.businessAddress && (
+              <span className="mt-1 block">{siteConfig.businessAddress}</span>
+            )}
           </p>
           <p className="text-[0.875rem] text-white/80 font-bold m-0">
             Empowering learners, one session at a time.

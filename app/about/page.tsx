@@ -7,6 +7,7 @@ import AboutVisionMission from "@/components/about/AboutVisionMission";
 import AboutBridges from "@/components/about/AboutBridges";
 import AboutFAQ from "@/components/about/AboutFAQ";
 import JambBanner from "@/components/home/JambBanner";
+import JambStickyBar from "@/components/jamb/JambStickyBar";
 import WavyText from "@/components/WavyText";
 import { getBreadcrumbJsonLd, getFaqJsonLd } from "@/lib/seo/jsonLd";
 
@@ -57,6 +58,7 @@ export default function AboutPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
+      <JambStickyBar />
       <SubjectHero
         eyebrow="Our Story"
         headline={

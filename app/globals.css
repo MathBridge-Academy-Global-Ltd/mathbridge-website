@@ -15,7 +15,11 @@
   --color-background: #ffffff;
   --color-foreground: #101928;
   --font-sans: var(--font-montserrat), system-ui, sans-serif;
-  --font-kavoon: var(--font-kavoon), cursive;
+}
+
+/* static: always emitted, because inline styles also read var(--font-kavoon) */
+@theme static {
+  --font-kavoon: var(--font-kavoon-local), cursive;
 }
 
 html {

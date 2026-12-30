@@ -6,6 +6,7 @@ import { WhatsAppIcon, InstagramIcon, TikTokIcon } from "@/components/icons";
 const pageLinks = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
+  { href: "/jamb", label: "JAMB 2027" },
   { href: "/contact", label: "Contact" },
 ];
 

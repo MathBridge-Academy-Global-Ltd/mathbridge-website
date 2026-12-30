@@ -9,6 +9,7 @@ import { X, Menu, ArrowRight } from "lucide-react";
 const navLinks = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About Us" },
+  { href: "/jamb", label: "JAMB 2027" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -69,7 +70,7 @@ export default function Navbar() {
                   aria-current={isActive ? "page" : undefined}
                   className={[
                     "group relative inline-flex flex-col items-center px-4 py-2 rounded-lg",
-                    "text-[15px] transition-colors duration-200",
+                    "text-[15px] whitespace-nowrap transition-colors duration-200",
                     isActive
                       ? "text-primaryBlue font-semibold"
                       : "text-gray font-medium hover:text-primaryBlue",

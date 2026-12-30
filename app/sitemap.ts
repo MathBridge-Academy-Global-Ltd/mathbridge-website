@@ -27,6 +27,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${siteUrl}/jamb`,
+      lastModified: new Date("2026-12-30T00:00:00Z"),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
       url: `${siteUrl}/terms`,
       lastModified: legalLastModified,
       changeFrequency: "yearly",

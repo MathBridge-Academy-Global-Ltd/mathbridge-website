@@ -121,7 +121,12 @@ export default function RootLayout({
   const websiteJsonLd = getWebSiteJsonLd();
 
   return (
-    <html lang="en" className={`${montserrat.variable} ${kavoon.variable} h-full antialiased`}>
+    // Browser extensions add attributes to <html> before React hydrates; this ignores them on this tag only
+    <html
+      lang="en"
+      className={`${montserrat.variable} ${kavoon.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
       <head>
         <script
           type="application/ld+json"

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { Kavoon } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -40,10 +39,11 @@ const montserrat = localFont({
   ],
 });
 
-const kavoon = Kavoon({
-  variable: "--font-kavoon",
-  subsets: ["latin"],
-  weight: ["400"],
+const kavoon = localFont({
+  variable: "--font-kavoon-local",
+  display: "swap",
+  src: "./fonts/kavoon-latin.woff2",
+  weight: "400",
 });
 
 export const metadata: Metadata = {

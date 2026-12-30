@@ -18,6 +18,8 @@ export const siteConfig = {
   email: "mathbridge.ng@gmail.com",
   phone: "+2347048615201",
   displayPhone: "+234 704 861 5201",
+  /** Shown in the terms and privacy policy; left out of the text while empty */
+  businessAddress: "",
   whatsappNumber: "2347048615201",
   whatsappUrl: "https://wa.me/2347048615201",
   jambWhatsappUrl: "https://chat.whatsapp.com/FFzsZUeuvffLhZpslt4X3H?s=cl&p=i&mlu=4&ilr=4",
